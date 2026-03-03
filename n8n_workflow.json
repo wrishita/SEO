@@ -1,0 +1,105 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days"
+            }
+          ]
+        }
+      },
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        240,
+        300
+      ],
+      "typeVersion": 1,
+      "id": "1",
+      "notesInFlow": true,
+      "notes": "Runs every day at midnight"
+    },
+    {
+      "parameters": {
+        "command": "python \"c:\\Users\\Wrishita Paul\\OneDrive\\Desktop\\New folder\\youtube_seo_automation.py\""
+      },
+      "name": "Execute Command",
+      "type": "n8n-nodes-base.executeCommand",
+      "position": [
+        460,
+        300
+      ],
+      "typeVersion": 1,
+      "id": "2",
+      "notesInFlow": true,
+      "notes": "Runs the Python Analysis Script"
+    },
+    {
+      "parameters": {
+        "fileSelector": "c:\\Users\\Wrishita Paul\\OneDrive\\Desktop\\New folder\\seo_insights.md"
+      },
+      "name": "Read Insights File",
+      "type": "n8n-nodes-base.readFiles",
+      "position": [
+        680,
+        300
+      ],
+      "typeVersion": 1,
+      "id": "3",
+      "notesInFlow": true,
+      "notes": "Reads the Gemini output"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "4",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        900,
+        300
+      ],
+      "notesInFlow": true,
+      "notes": "Success!"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        [
+          {
+            "node": "Read Insights File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Insights File": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
